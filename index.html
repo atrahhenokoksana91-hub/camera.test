@@ -4,14 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Camera Test</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; }
+    video { width: 100%; max-width: 400px; border-radius: 8px; background: #000; }
+  </style>
 </head>
 <body>
   <h1>Тест камеры</h1>
-  <video id="video" autoplay playsinline style="width:100%; max-width:400px; background:#000;"></video>
+  <video id="video" autoplay playsinline muted></video>
+
   <script>
     navigator.mediaDevices.getUserMedia({ video: true })
       .then(stream => {
-        document.getElementById('video').srcObject = stream;
+        const video = document.getElementById('video');
+        video.srcObject = stream;
+        video.play();
       })
       .catch(err => {
         alert('Ошибка доступа к камере: ' + err.message);
