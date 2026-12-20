@@ -1,3 +1,21 @@
-$env:TELEGRAM_BOT_TOKEN="123456:ABC..."
-$env:ALLOWED_USER_IDS="111111111,222222222"
-python bot.py
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camera Test</title>
+</head>
+<body>
+  <h1>Тест камеры</h1>
+  <video id="video" autoplay playsinline style="width:100%; max-width:400px; background:#000;"></video>
+  <script>
+    navigator.mediaDevices.getUserMedia({ video: true })
+      .then(stream => {
+        document.getElementById('video').srcObject = stream;
+      })
+      .catch(err => {
+        alert('Ошибка доступа к камере: ' + err.message);
+      });
+  </script>
+</body>
+</html>
